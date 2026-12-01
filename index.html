@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blinkit Clone - Apna Bazaar</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+header{background:#fff;border-bottom:1px solid #eee;padding:12px 20px;display:flex;align-items:center;gap:20px;position:sticky;top:0}
+.logo{font-size:28px;font-weight:900;color:#F8CB46} .logo span{color:#0C831F}
+.deliver{font-size:13px} .deliver b{font-size:16px}
+.search{flex:1;background:#f8f8f8;padding:12px;border-radius:10px;border:1px solid #eee}
+.search input{border:none;background:none;outline:none;width:100%;font-size:15px}
+.login{font-size:16px} .cart{background:#0C831F;color:#fff;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+.banner{background:#F8CB46;margin:15px 20px;padding:25px;border-radius:12px;text-align:center}
+.banner h1{font-size:32px} .banner p{margin-top:5px}
+.cats{display:flex;gap:12px;padding:10px 20px;overflow:auto}
+.cat{background:#f0f7ff;padding:12px 18px;border-radius:10px;white-space:nowrap;cursor:pointer;font-weight:bold}
+h2{padding:15px 20px 5px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:15px 20px}
+.card{border:1px solid #eee;border-radius:12px;padding:12px}
+.time{font-size:11px;background:#f8f8f8;display:inline-block;padding:3px 6px;border-radius:5px;margin:8px 0}
+.card h3{font-size:14px;height:36px}
+.qty{font-size:12px;color:#666;margin:5px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price b{font-size:15px} .price s{font-size:12px;color:#999}
+.add{border:1px solid #0C831F;color:#0C831F;background:#fff;padding:6px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+@media(max-width:700px){.products{grid-template-columns:repeat(2,1fr)} .deliver{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">blink<span>it</span></div>
+<div class="deliver"><b>Delivery in 8 mins</b><br>Bengaluru, Karnataka</div>
+<div class="search"><input id="search" placeholder="Search for atta, dal, milk, chips" oninput="filter()"></div>
+<div class="login">Login</div>
+<div class="cart" onclick="showCart()">My Cart: <span id="count">0</span> - Rs <span id="total">0</span></div>
+</header>
+<div class="banner"><h1>Sab Kuch, 8 Minute Me!</h1><p>Fresh Fruits, Vegetables, Dairy & More - Blinkit Clone by Apoorva</p></div>
+<div class="cats">
+<div class="cat" onclick="filterCat('all')">All</div>
+<div class="cat" onclick="filterCat('fruit')">Fruits</div>
+<div class="cat" onclick="filterCat('veg')">Vegetables</div>
+<div class="cat" onclick="filterCat('dairy')">Dairy</div>
+<div class="cat" onclick="filterCat('snack')">Snacks</div>
+</div>
+<h2>Dairy, Bread & Eggs</h2>
+<div class="products" id="list"></div>
+<script>
+let cart=0, total=0;
+let items=[
+{name:"Amul Toned Milk 1L",cat:"dairy",price:56,old:60,qty:"1 L",img:"Milk"},
+{name:"Brown Bread",cat:"dairy",price:45,old:50,qty:"400 g",img:"Bread"},
+{name:"Eggs - 12 pcs",cat:"dairy",price:89,old:99,qty:"12 pcs",img:"Eggs"},
+{name:"Banana - 6 pcs",cat:"fruit",price:35,old:45,qty:"6 pcs",img:"Banana"},
+{name:"Apple - 1 Kg",cat:"fruit",price:149,old:199,qty:"1 Kg",img:"Apple"},
+{name:"Tomato - 1 Kg",cat:"veg",price:28,old:40,qty:"1 Kg",img:"Tomato"},
+{name:"Potato - 1 Kg",cat:"veg",price:32,old:42,qty:"1 Kg",img:"Potato"},
+{name:"Onion - 1 Kg",cat:"veg",price:38,old:50,qty:"1 Kg",img:"Onion"},
+{name:"Lays Chips",cat:"snack",price:20,old:25,qty:"52 g",img:"Chips"},
+{name:"Oreo Biscuit",cat:"snack",price:39,old:45,qty:"120 g",img:"Biscuit"},
+{name:"Maggi Noodles",cat:"snack",price:72,old:84,qty:"12 pack",img:"Maggi"},
+{name:"Mango - 1 Kg",cat:"fruit",price:129,old:159,qty:"1 Kg",img:"Mango"},
+];
+function render(list){
+document.getElementById("list").innerHTML=list.map((p,i)=>`
+<div class="card"><div style="font-size:30px;text-align:center;font-weight:bold">${p.img}</div>
+<span class="time">8 MINS</span><h3>${p.name}</h3><div class="qty">${p.qty}</div>
+<div class="row"><div class="price"><b>Rs ${p.price}</b> <s>Rs ${p.old}</s></div>
+<button class="add" onclick="add(${p.price})">ADD</button></div></div>`).join("");
+}
+function add(price){cart++; total+=price; document.getElementById("count").innerText=cart; document.getElementById("total").innerText=total; alert("Added to Cart! Total Rs "+total);}
+function showCart(){alert("Cart me "+cart+" items hai. Total: Rs "+total);}
+function filter(){let v=document.getElementById("search").value.toLowerCase(); render(items.filter(p=>p.name.toLowerCase().includes(v)));}
+function filterCat(c){if(c=='all') render(items); else render(items.filter(p=>p.cat==c));}
+render(items);
+</script>
+</body>
+</html>
